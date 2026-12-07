@@ -20,8 +20,7 @@
                     <th>Asignatura</th>
                     <th>Grupo</th>
                     <th>Profesor</th>
-                    <th class="text-end">Sesiones</th>
-                    <th class="text-end">Confirmadas</th>
+                    <th class="text-end">Sesiones confirmadas</th>
                     <th class="text-end">Inscritos</th>
                     <th class="text-end">Asistentes</th>
                     <th class="text-end">Justificados</th>
@@ -38,7 +37,6 @@
                         <td>{{ $f['grupo'] }}</td>
                         <td>{{ $f['profesor'] }}</td>
                         <td class="text-end">{{ $f['sesiones'] }}</td>
-                        <td class="text-end">{{ $f['confirmadas'] }}</td>
                         <td class="text-end">{{ $f['inscritos'] }}</td>
                         <td class="text-end">{{ $f['asistentes'] }}</td>
                         <td class="text-end">{{ $f['justificados'] }}</td>
@@ -49,7 +47,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="12" class="text-center text-muted py-4">No hay sesiones para estos filtros</td>
+                        <td colspan="11" class="text-center text-muted py-4">No hay sesiones confirmadas para estos filtros</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -59,7 +57,6 @@
                     <tr class="fw-semibold">
                         <td colspan="3">TOTAL</td>
                         <td class="text-end">{{ $t['sesiones'] }}</td>
-                        <td class="text-end">{{ $t['confirmadas'] }}</td>
                         <td class="text-end">{{ $t['inscritos'] }}</td>
                         <td class="text-end">{{ $t['asistentes'] }}</td>
                         <td class="text-end">{{ $t['justificados'] }}</td>
@@ -75,7 +72,8 @@
 </div>
 
 <p class="small text-muted mt-3">
-    Solo cuentan las sesiones con asistencia <strong>confirmada</strong> por el profesor; las canceladas no se incluyen.
+    Este reporte considera únicamente las sesiones con asistencia <strong>confirmada</strong> por el profesor; las sesiones
+    sin confirmar y las canceladas no se incluyen. La pantalla, el PDF y el CSV usan los mismos filtros y las mismas sesiones.
     Ausencia = justificados + faltas. Los porcentajes se calculan sobre la suma de inscritos de las sesiones confirmadas,
     no promediando porcentajes de clases de distinto tamaño.
 </p>

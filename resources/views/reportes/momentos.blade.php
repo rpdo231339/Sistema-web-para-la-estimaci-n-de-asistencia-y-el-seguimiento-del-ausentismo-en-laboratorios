@@ -12,6 +12,8 @@
     <a href="{{ route('reportes.index') }}" class="btn btn-secondary">Volver</a>
 </div>
 
+<p class="text-muted">Este reporte presenta las estimaciones por sesión de clase.</p>
+
 @include('reportes._filtros', ['ruta' => 'reportes.momentos'])
 
 @if ($datos['truncado'])
@@ -68,6 +70,7 @@
 </div>
 
 <p class="small text-muted mt-3">
+    Este reporte presenta las estimaciones por sesión de clase: cada fila corresponde a una sesión.<br>
     {{ $datos['sesiones'] }} sesión(es), {{ $datos['completas'] }} con los tres momentos validados.
     «Sin evidencia» significa que no hay imagen para ese momento; <strong>no es un conteo de cero</strong>.
     La media y el ausentismo estimado aparecen solo cuando existe una estimación vigente con los tres conteos validados.

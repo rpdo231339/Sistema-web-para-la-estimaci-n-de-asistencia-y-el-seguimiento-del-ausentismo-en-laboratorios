@@ -103,5 +103,6 @@
     Solo cuentan las sesiones con asistencia <strong>confirmada</strong>; las canceladas no se incluyen.
     Cada porcentaje se calcula sumando las cantidades de ausencia y de inscritos de las sesiones incluidas,
     por eso un grupo grande pesa más que uno pequeño; no se promedian porcentajes.
+    El cálculo se realiza de la misma forma para todos los grupos y periodos del reporte.
 </p>
 @endsection

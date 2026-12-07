@@ -77,6 +77,7 @@
     <p class="nota">
         Solo cuentan las sesiones con asistencia confirmada; las canceladas no se incluyen. Ausencia = justificados + faltas.
         Cada porcentaje se calcula sumando las cantidades de ausencia y de inscritos de las sesiones incluidas, sin promediar porcentajes.
+        El cálculo se realiza de la misma forma para todos los grupos y periodos del reporte.
     </p>
 </body>
 </html>

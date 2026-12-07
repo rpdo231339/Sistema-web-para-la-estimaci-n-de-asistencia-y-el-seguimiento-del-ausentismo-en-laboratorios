@@ -50,6 +50,7 @@
     </table>
 
     <p class="nota">
+        Este reporte presenta las estimaciones por sesión de clase: cada fila corresponde a una sesión.<br>
         {{ $datos['sesiones'] }} sesión(es), {{ $datos['completas'] }} con los tres momentos validados.
         «Sin evidencia» significa que no hay imagen para ese momento; no es un conteo de cero.
         @if ($datos['truncado']) Se muestran solo las primeras {{ $datos['limite'] }} sesiones. @endif

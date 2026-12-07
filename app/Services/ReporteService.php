@@ -91,7 +91,9 @@ class ReporteService
     // FN.14: una fila por clase con las cantidades confirmadas por el profesor
     public function porClase(Usuario $usuario, array $filtros): array
     {
-        $sesiones = $this->consulta($usuario, $filtros)->with('asistencia')->orderBy('fecha')->orderBy('hora_inicio')->get();
+        // El reporte por clase solo considera sesiones con asistencia confirmada por el profesor
+        $sesiones = $this->consulta($usuario, $filtros)->with('asistencia')->orderBy('fecha')->orderBy('hora_inicio')->get()
+            ->filter(fn ($s) => $s->asistencia && $s->asistencia->estado === 'confirmado');
 
         $filas = [];
 

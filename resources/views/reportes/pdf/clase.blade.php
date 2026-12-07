@@ -31,7 +31,7 @@
         <thead>
             <tr>
                 <th>Asignatura</th><th>Grupo</th><th>Profesor</th>
-                <th class="n">Ses.</th><th class="n">Conf.</th><th class="n">Inscritos</th>
+                <th class="n">Ses. conf.</th><th class="n">Inscritos</th>
                 <th class="n">Asist.</th><th class="n">Justif.</th><th class="n">Faltas</th>
                 <th class="n">% asist.</th><th class="n">% ausencia</th><th class="n">% faltas</th>
             </tr>
@@ -40,7 +40,7 @@
             @foreach ($datos['filas'] as $f)
                 <tr>
                     <td>{{ $f['asignatura'] }}</td><td>{{ $f['grupo'] }}</td><td>{{ $f['profesor'] }}</td>
-                    <td class="n">{{ $f['sesiones'] }}</td><td class="n">{{ $f['confirmadas'] }}</td><td class="n">{{ $f['inscritos'] }}</td>
+                    <td class="n">{{ $f['sesiones'] }}</td><td class="n">{{ $f['inscritos'] }}</td>
                     <td class="n">{{ $f['asistentes'] }}</td><td class="n">{{ $f['justificados'] }}</td><td class="n">{{ $f['faltas'] }}</td>
                     <td class="n">{{ $pct($f['asistencia_pct']) }}</td><td class="n">{{ $pct($f['ausencia_pct']) }}</td><td class="n">{{ $pct($f['faltas_pct']) }}</td>
                 </tr>
@@ -49,7 +49,7 @@
                 @php $t = $datos['total']; @endphp
                 <tr class="total">
                     <td colspan="3">TOTAL</td>
-                    <td class="n">{{ $t['sesiones'] }}</td><td class="n">{{ $t['confirmadas'] }}</td><td class="n">{{ $t['inscritos'] }}</td>
+                    <td class="n">{{ $t['sesiones'] }}</td><td class="n">{{ $t['inscritos'] }}</td>
                     <td class="n">{{ $t['asistentes'] }}</td><td class="n">{{ $t['justificados'] }}</td><td class="n">{{ $t['faltas'] }}</td>
                     <td class="n">{{ $pct($t['asistencia_pct']) }}</td><td class="n">{{ $pct($t['ausencia_pct']) }}</td><td class="n">{{ $pct($t['faltas_pct']) }}</td>
                 </tr>
@@ -58,8 +58,8 @@
     </table>
 
     <p class="nota">
-        Solo cuentan las sesiones con asistencia confirmada por el profesor; las canceladas no se incluyen.
-        Ausencia = justificados + faltas. Los porcentajes se calculan sobre la suma de inscritos, sin promediar porcentajes.
+        Este reporte considera únicamente las sesiones con asistencia confirmada por el profesor; las sesiones sin confirmar
+        y las canceladas no se incluyen. Ausencia = justificados + faltas. Los porcentajes se calculan sobre la suma de inscritos, sin promediar porcentajes.
     </p>
 </body>
 </html>

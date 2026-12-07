@@ -23,11 +23,11 @@ class ReporteController extends Controller
 
         if ($formato === 'csv') {
             return $this->csv('reporte-por-clase', [
-                'Asignatura', 'Grupo', 'Profesor', 'Periodo', 'Sesiones', 'Con asistencia confirmada',
-                'Inscritos (sesiones confirmadas)', 'Asistentes', 'Justificados', 'Faltas',
+                'Asignatura', 'Grupo', 'Profesor', 'Periodo', 'Sesiones confirmadas',
+                'Inscritos', 'Asistentes', 'Justificados', 'Faltas',
                 '% asistencia', '% ausencia total', '% faltas no justificadas',
             ], collect($datos['filas'])->push($datos['total'])->map(fn ($f) => [
-                $f['asignatura'], $f['grupo'], $f['profesor'], $f['periodo'], $f['sesiones'], $f['confirmadas'],
+                $f['asignatura'], $f['grupo'], $f['profesor'], $f['periodo'], $f['sesiones'],
                 $f['inscritos'], $f['asistentes'], $f['justificados'], $f['faltas'],
                 $f['asistencia_pct'] ?? '', $f['ausencia_pct'] ?? '', $f['faltas_pct'] ?? '',
             ])->all());
